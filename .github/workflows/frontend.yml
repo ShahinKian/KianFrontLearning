@@ -21,4 +21,5 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm --filter @kian/player test
+      - run: pnpm --filter @kian/learning test
       - run: pnpm build
