@@ -1,0 +1,1 @@
+"use client";export default function ErrorPage({reset}:{reset:()=>void}){return <section><h1>ارتباط با سامانه برقرار نشد</h1><button onClick={reset}>تلاش مجدد</button></section>}

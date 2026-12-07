@@ -1,0 +1,4 @@
+"use client";
+import {useActionState,useState} from "react";
+import {login} from "../actions";
+export default function Page(){const [state,action,pending]=useActionState(login,{error:""});const [visible,setVisible]=useState(false);return <section className="container kian-message"><h1>ورود به کیان آموزش</h1><form action={action} className="kian-form"><label>نام کاربری<input name="username" required maxLength={200} autoComplete="username"/></label><label>رمز عبور<input name="password" type={visible?"text":"password"} required maxLength={1024} autoComplete="current-password"/></label><button type="button" className="kian-small" onClick={()=>setVisible(!visible)}>{visible?"پنهان کردن رمز":"نمایش رمز"}</button>{state.error&&<p role="alert">{state.error}</p>}<button className="theme-btn" disabled={pending}>{pending?"در حال ورود…":"ورود"}</button></form></section>}
