@@ -17,7 +17,8 @@
     "@fontsource-variable/vazirmatn": "5.2.6",
     "@kian/ui": "workspace:*",
     "server-only": "0.0.1",
-    "@kian/player": "workspace:*"
+    "@kian/player": "workspace:*",
+    "livekit-client": "2.15.15"
   },
   "devDependencies": {
     "typescript": "5.9.3",

@@ -1,0 +1,9 @@
+import {api,guid} from "../../../lib/session";
+import {boundedJson,json,sameOrigin,scoped} from "../../../lib/playback";
+import {course} from "../../../lib/learning";
+import {allowedEndpoint,roomName,validGrant} from "../../../lib/classroom-security";
+export async function POST(request:Request){if(!sameOrigin(request))return json({},403);const s=await scoped();if(!s?.tenant||!s.center)return json({},401);try{const b=await boundedJson(request);if(!b||b.tenant!==s.tenant||b.center!==s.center||!guid(b.course)||!guid(b.session))return json({},400);const c=await course({session:s,tenant:s.tenant,center:s.center},b.course);if(!c.enrolled)return json({},403);const path="/tenants/"+s.tenant+"/learning/courses/"+b.course+"/sessions/"+b.session+"/interactive";
+ if(b.op==="join"){const r=await api(path+"/join","POST",undefined,s.access);if(!r.ok)return json({},r.status);const x=await r.json();if(!validGrant(x,roomName(s.tenant,b.course,b.session),process.env.KIAN_LIVEKIT_HOSTS??"",Date.now()))return json({},502);return json({url:x.url,token:x.token,expiresUtc:x.expiresUtc,role:x.role,canPublish:x.canPublish,canShareScreen:x.canShareScreen})}
+ if(b.op==="hand"&&typeof b.raised==="boolean"){const r=await api(path+"/hand","PUT",{raised:b.raised},s.access);return json({},r.status===204?200:r.status)}
+ if(b.op==="archive"&&guid(b.recording)){const r=await api(path+"/archive/"+b.recording+"/media","GET",undefined,s.access);if(!r.ok)return json({},r.status);const x=await r.json();if(!allowedEndpoint(x?.url,process.env.KIAN_ARCHIVE_HOSTS??"","https:")||!Number.isInteger(x.expiresInSeconds)||x.expiresInSeconds<1||x.expiresInSeconds>15||x.downloadPossible!==true)return json({},502);return json({url:x.url,expiresInSeconds:x.expiresInSeconds})}
+ return json({},400)}catch{return json({},502)}}
