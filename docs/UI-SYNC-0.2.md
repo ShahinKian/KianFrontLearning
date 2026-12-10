@@ -1,0 +1,1 @@
+Kian UI 0.2 snapshot from e699f27d94d3705d25aff41d03d80817321ddb9d. Shared tokens and components are used in loading and lesson playback surfaces. Existing learning progress, DRM and authorization logic remain unchanged. CI runs shared UI tests. Browser visual and accessibility audit remains outstanding.
