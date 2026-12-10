@@ -1,1 +1,2 @@
-"use client";export default function ErrorPage({reset}:{reset:()=>void}){return <section><h1>ارتباط با سامانه برقرار نشد</h1><button onClick={reset}>تلاش مجدد</button></section>}
+"use client";import Link from "next/link";
+export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){return <section className="learning-empty" role="alert"><h1>بارگذاری ناموفق</h1><p>دریافت اطلاعات آموزشی ممکن نشد. دوباره تلاش کنید.</p><button onClick={reset}>تلاش مجدد</button><Link href="/">بازگشت به دوره‌ها</Link></section>}

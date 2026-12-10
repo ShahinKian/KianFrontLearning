@@ -1,0 +1,1 @@
+export default function Loading(){return <section aria-busy="true" aria-label="Loading"><div className="learning-skeleton learning-skeleton-hero"/><div className="kian-choice-grid">{Array.from({length:6},(_,i)=><div className="learning-skeleton learning-skeleton-card" key={i}/>)}</div></section>}
