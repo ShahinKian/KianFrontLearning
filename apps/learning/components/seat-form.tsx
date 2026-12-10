@@ -1,0 +1,5 @@
+"use client";
+import {useActionState} from "react";
+import {reserveSeat} from "../app/classroom-actions";
+import {tr,type Locale} from "../lib/localization";
+export function SeatForm({tenant,center,course,session,reserved,locale}:{tenant:string;center:string;course:string;session:string;reserved:boolean;locale:Locale}){const [state,action,pending]=useActionState(reserveSeat,{error:"",success:""});const t=(fa:string,en:string,ar:string)=>tr(locale,fa,en,ar);return <form action={action} onSubmit={e=>{if(reserved&&!window.confirm(t("رزرو لغو شود؟","Cancel reservation?","إلغاء الحجز؟")))e.preventDefault()}}>{Object.entries({tenant,center,course,session,op:reserved?"release":"reserve"}).map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}<button disabled={pending||!!state.success}>{reserved?t("لغو رزرو","Cancel reservation","إلغاء الحجز"):t("رزرو کلاس","Reserve seat","حجز مقعد")}</button>{state.error&&<p role="alert">{state.error}</p>}{state.success&&<p role="status">{state.success}</p>}</form>}

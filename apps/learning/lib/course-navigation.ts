@@ -1,0 +1,4 @@
+type Module={id:string;position:number};
+type Lesson={id:string;moduleId:string;position:number;kind:string;contentId:string|null};
+export function orderedLessons<T extends Lesson>(modules:Module[],lessons:T[]):T[]{const result:T[]=[];for(const m of [...modules].sort((a,b)=>a.position-b.position||a.id.localeCompare(b.id)))result.push(...lessons.filter(l=>l.moduleId===m.id).sort((a,b)=>a.position-b.position||a.id.localeCompare(b.id)));return result}
+export function nextLesson<T extends Lesson>(modules:Module[],lessons:T[],items:{lessonId:string;percent:number}[],allowed:boolean):T|undefined{if(!allowed)return undefined;const p=new Map(items.map(x=>[x.lessonId,x.percent]));const eligible=orderedLessons(modules,lessons).filter(l=>l.kind!=="Offline"&&!!l.contentId&&(p.get(l.id)??0)<100);return eligible.find(l=>(p.get(l.id)??0)>0)??eligible[0]}
