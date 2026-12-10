@@ -1,3 +1,6 @@
+import {readPreferences} from "../lib/preferences";
+import {direction,tr} from "../lib/localization";
+import {LocalePicker} from "../components/locale-picker";
 import type {Metadata} from "next";
 import Link from "next/link";
 import "@fontsource-variable/vazirmatn";
@@ -7,4 +10,4 @@ import "./globals.css";
 import {readSession} from "../lib/session";
 import {logout} from "./actions";
 export const metadata:Metadata={title:"کیان آموزش",description:"سامانه یادگیری کیان"};
-export default async function Layout({children}:{children:React.ReactNode}){const s=await readSession();return <html lang="fa" dir="rtl"><body><header><Link href="/">کیان آموزش</Link><nav><Link href="/">دوره‌ها</Link>{s?<><Link href="/centers">انتخاب مرکز</Link><span>{s.displayName}</span><form action={logout}><button>خروج</button></form></>:<Link href="/login">ورود</Link>}</nav></header><main>{children}</main><footer>سامانه یکپارچه کیان آموزش</footer></body></html>}
+export default async function Layout({children}:{children:React.ReactNode}){const [s,p]=await Promise.all([readSession(),readPreferences()]);const t=(fa:string,en:string,ar:string)=>tr(p.locale,fa,en,ar);return <html lang={p.locale} dir={direction(p.locale)}><body><header><Link href="/">{t("کیان آموزش","Kian Learning","كيان للتعليم")}</Link><nav><Link href="/">{t("دوره‌ها","Courses","الدورات")}</Link>{s?<><Link href="/centers">{t("انتخاب مرکز","Select center","اختر المركز")}</Link><span>{s.displayName}</span><form action={logout}><button>{t("خروج","Sign out","خروج")}</button></form></>:<Link href="/login">{t("ورود","Sign in","دخول")}</Link>}</nav></header><div className="kian-locale-wrap"><LocalePicker value={p} sampleUtc={new Date().toISOString()}/></div><main lang="fa-IR" dir="rtl">{children}</main><footer>{t("سامانه یکپارچه کیان آموزش","Kian integrated learning platform","منصة كيان التعليمية المتكاملة")}</footer></body></html>}
